@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparativa - HTML4 vs HTML5</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <style>
+        [data-bs-theme="dark"] body { background-color: #212529 !important; color: #f8f9fa !important; }
+        [data-bs-theme="dark"] .table { color: #fff !important; --bs-table-bg: #343a40; --bs-table-color: #fff; }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html"><i class="fa-brands fa-html5 me-2"></i>Evolución HTML</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tema.html">Historia</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="tabla.html">Comparativa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="ventajas.html">Ventajas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="formulario.html">Contacto</a></li>
+                </ul>
+                <button class="btn btn-outline-light ms-lg-3 mt-2 mt-lg-0" onclick="toggleTheme()">
+                    <i class="fa-solid fa-moon" id="icono-tema"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Antes vs. Ahora</h2>
+            <p class="text-muted">
+                HTML5 representa una evolución importante respecto a HTML4, haciendo las páginas web más modernas, accesibles y fáciles de desarrollar. Aquí te muestro las diferencias clave de forma clara y sencilla, enfocándonos en aspectos que realmente cambiaron la forma de crear sitios web.
+                <br><br>
+                Aquí una comparación visual rápida de las diferencias principales entre HTML4 y HTML5:
+            </p>
+        </div>
+
+        <div class="table-responsive shadow rounded">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th class="py-3">Característica</th>
+                        <th class="py-3 bg-secondary">HTML4</th>
+                        <th class="py-3 bg-success">HTML5</th>
+                    </tr>
+                </thead>
+                <tbody class="text-center">
+                    <tr>
+                        <td class="fw-bold text-start ps-4">Organización</td>
+                        <td>En HTML4, todo se estructuraba con etiquetas genéricas como <code>&lt;div&gt;</code> lo que hacía el código menos claro y más difícil de entender (incluso para los motores de búsqueda).</td>
+                        <td>HTML5 introduce etiquetas semánticas con nombres descriptivos como (<code>header</code>, <code>footer</code>).</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-start ps-4">Videos</td>
+                        <td>HTML4 dependía de plugins externos como Flash Player para reproducir videos, lo que era lento, poco seguro y no siempre funcionaba bien.</td>
+                        <td>HTML5 trae la etiquetas nativas <code>&lt;video&gt;</code> y <code>&lt;audio&gt;</code> que permite reproducir multimedia directamente en el navegador sin necesidad de plugins adicionales. Funciona solo y es mucho más eficiente.</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-start ps-4">Celulares</td>
+                        <td>Con HTML4, las páginas solían verse mal en móviles o requerían crear versiones separadas para celulares.</td>
+                        <td>HTML5 junto con CSS3 facilitan crear sitios totalmente responsivos que se adaptan automáticamente a cualquier pantalla de computadora, tablet, teléfono sin esfuerzo extra.</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-start ps-4">Almacenamiento</td>
+                        <td>HTML4 solo usaba cookies, que son limitadas y con poco espacio y se envían siempre al servidor.</td>
+                        <td>HTML5 introduce Local Storage y Session Storage, que permite guardar mucha más información directamente en el navegador de forma rápida, segura y sin afectar el rendimiento del servidor.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <p class="mt-4 text-center">En resumen HTML5 no solo corrige las limitaciones de HTML4 sino que hace las webs más rápidas, más accesibles y listas para el mundo móvil de hoy convirtiendose en la base de casi todo lo que vemos en internet actualmente</p>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-3 mt-auto">
+        <small>Trabajo de Tecnologías Web - Eddy Llivisupa @UTPL-2025</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icono = document.getElementById('icono-tema');
+            const nuevo = html.getAttribute('data-bs-theme') === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-bs-theme', nuevo);
+            localStorage.setItem('tema', nuevo);
+            nuevo === 'dark' ? icono.classList.replace('fa-moon', 'fa-sun') : icono.classList.replace('fa-sun', 'fa-moon');
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('tema') === 'dark') {
+                document.documentElement.setAttribute('data-bs-theme', 'dark');
+                document.getElementById('icono-tema')?.classList.replace('fa-moon', 'fa-sun');
+            }
+        });
+    </script>
+</body>
+</html>
